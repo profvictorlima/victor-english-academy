@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor English Academy — Home</title>
+<meta name="description" content="Victor English Academy: aulas particulares de inglês, online e personalizadas.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="app"></div>
+<noscript>Ative o JavaScript para usar este site. / Please enable JavaScript to use this site.</noscript>
+
+<template id="tela">
+<div style="display: flex; flex-direction: column">
+
+<header style="position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #E4E6EC; background: rgba(255,255,255,.96)">
+  <div class="wrap" style="display: flex; gap: 20px; align-items: center; justify-content: space-between; min-height: 72px">
+    <a href="#home" style="display: flex; gap: 10px; align-items: center"><span style="width: 36px; height: 36px; border-radius: 10px; background: #101D35; color: #C6A66B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px">V</span><b style="font-size: 17px; letter-spacing: -.01em">Victor English Academy</b></a>
+    <nav class="dnav" aria-label="Main" style="display: flex; gap: 24px; font-size: 14px; font-weight: 600; color: #3B4660">
+      <a href="#home">{{t.home}}</a><a href="#teacher">{{t.teacher}}</a><a href="#method">{{t.method}}</a><a href="#programs">{{t.programs}}</a><a href="#contact">{{t.contact}}</a>
+    </nav>
+    <div style="display: flex; gap: 10px; align-items: center">
+      <div role="group" aria-label="Language" style="display: flex; background: #F1F2F5; border-radius: 8px; padding: 3px"><button type="button" data-on-click="setEN" style="{{enStyle}}">EN</button><button type="button" data-on-click="setPT" style="{{ptStyle}}">PT</button></div>
+      <a class="btn dnav" href="aluno/login.html" style="border: 1px solid #D5D8E0; min-height: 42px">{{t.studentArea}}</a>
+      <a class="btn dnav" href="#contact" style="background: #101D35; color: #FFFFFF; min-height: 42px">{{t.start}}</a>
+      <button type="button" class="btn burger" data-on-click="toggleMenu" aria-label="Menu" style="background: #F1F2F5; min-height: 42px; padding: 0 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101D35" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <template data-if="menuOpen">
+    <nav aria-label="Mobile" class="wrap" style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px; font-weight: 600">
+      <a data-on-click="closeMenu" href="#home" style="padding: 12px 0; border-top: 1px solid #EEF0F3">{{t.home}}</a><a data-on-click="closeMenu" href="#teacher" style="padding: 12px 0; border-top: 1px solid #EEF0F3">{{t.teacher}}</a><a data-on-click="closeMenu" href="#method" style="padding: 12px 0; border-top: 1px solid #EEF0F3">{{t.method}}</a><a data-on-click="closeMenu" href="#programs" style="padding: 12px 0; border-top: 1px solid #EEF0F3">{{t.programs}}</a><a data-on-click="closeMenu" href="#contact" style="padding: 12px 0; border-top: 1px solid #EEF0F3">{{t.contact}}</a>
+      <a class="btn" href="aluno/login.html" style="border: 1px solid #D5D8E0; margin-top: 8px">{{t.studentArea}}</a>
+    </nav>
+  </template>
+</header>
+
+<section id="home" style="background: #FAF9F6">
+  <div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 80px">
+    <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px">
+      <span style="align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; background: #FFFFFF; border: 1px solid #E4E6EC; border-radius: 99px; padding: 6px 14px 6px 8px"><span style="background: #C6A66B; color: #101D35; border-radius: 99px; padding: 2px 8px; font-size: 11px; font-weight: 800; white-space: nowrap">EN · PT</span>{{t.slogan}}</span>
+      <h1 class="h1" style="margin: 0; font-size: 60px; line-height: 1.04; letter-spacing: -.035em; font-weight: 800">{{t.heroTitle}}</h1>
+      <p class="lead" style="font-size: 18px; max-width: 520px">{{t.heroText}}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="#programs" style="background: #101D35; color: #FFFFFF">{{t.explore}} →</a><a class="btn" href="#method" style="background: #FFFFFF; border: 1px solid #D5D8E0">{{t.discover}}</a></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; color: #4A5468; font-weight: 600"><span>✓ {{t.p1}}</span><span>✓ CEFR A1–C2</span><span>✓ TOEIC &amp; TOEFL</span></div>
+    </div>
+    <div class="hideM" style="flex: 1 1 440px; position: relative; min-height: 460px">
+      <div class="card" style="position: absolute; inset: 0 40px 50px 0; box-shadow: 0 24px 60px -24px rgba(16,29,53,.25); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 16px">Welcome back, Ana</b><span style="font-size: 12px; font-weight: 700; background: #101D35; color: #C6A66B; padding: 4px 10px; border-radius: 99px">B1</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #F5F3EE; border-radius: 10px; padding: 12px"><div style="font-size: 11px; color: #5A6478">Progress</div><b style="font-size: 22px">62%</b></div>
+          <div style="background: #F5F3EE; border-radius: 10px; padding: 12px"><div style="font-size: 11px; color: #5A6478">Lessons</div><b style="font-size: 22px">18</b></div>
+          <div style="background: #F5F3EE; border-radius: 10px; padding: 12px"><div style="font-size: 11px; color: #5A6478">Average</div><b style="font-size: 22px">8.4</b></div>
+        </div>
+        <div style="border: 1px solid #E4E6EC; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: #5A6478">Continue · Unit 4</span><b>Present Perfect: Life Experiences</b><div style="height: 6px; background: #ECEDF1; border-radius: 3px"><div style="width: 40%; height: 6px; background: #C6A66B; border-radius: 3px"></div></div></div>
+        <svg viewBox="0 0 300 80" style="width: 100%" aria-hidden="true"><polyline points="0,64 50,56 100,58 150,40 200,32 250,26 300,18" fill="none" stroke="#101D35" stroke-width="2.5"/><line x1="0" y1="78" x2="300" y2="78" stroke="#E4E6EC"/></svg>
+      </div>
+      <div data-foto style="position: absolute; right: 0; bottom: 0; width: 210px; height: 230px; border-radius: 16px; border: 6px solid #FFFFFF; background: #DDE1EA; box-shadow: 0 16px 40px -16px rgba(16,29,53,.35); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #4A5468; text-align: center">Victor — portrait</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+      <span class="eb">{{t.aboutEb}}</span>
+      <h2 class="h2">{{t.aboutTitle}}</h2>
+      <p class="lead">{{t.aboutText}}</p>
+    </div>
+    <div style="flex: 1 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+      <template data-for="commit" data-as="c">
+        <div class="card" style="padding: 20px; display: flex; gap: 14px; align-items: center"><span class="ico" style="color: #7A5F2C; font-weight: 800">{{c.n}}</span><b style="font-size: 16px">{{c.label}}</b></div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section id="teacher" style="background: #F5F3EE">
+  <div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    <div data-foto style="flex: 1 1 340px; max-width: 460px; aspect-ratio: 4 / 5; border-radius: 20px; background: #DDE1EA; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4A5468">Professional photo — Victor</div>
+    <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px">
+      <span class="eb">{{t.teacherEb}}</span>
+      <h2 class="h2">Victor</h2>
+      <p class="lead">{{t.teacherText}}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
+        <template data-for="creds" data-as="c">
+          <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 15px">{{c.title}}</b><span style="font-size: 14px; color: #5A6478">{{c.text}}</span></div>
+        </template>
+      </div>
+      <div style="background: #101D35; color: #FFFFFF; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #C6A66B; letter-spacing: .08em">{{t.philosophy}}</span><span style="font-size: 17px; line-height: 1.5">"[Your teaching philosophy in one or two sentences.]"</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap sec" style="display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 700px"><span class="eb">{{t.methodEb}}</span><h2 class="h2">{{t.methodTitle}}</h2><p class="lead">{{t.methodText}}</p></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+      <template data-for="skills" data-as="s">
+        <div class="card" style="padding: 26px; display: flex; flex-direction: column; gap: 12px"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101D35" stroke-width="1.8" aria-hidden="true"><path d="{{s.icon}}"/></svg></div><b style="font-size: 18px">{{s.name}}</b><span style="font-size: 15px; color: #4A5468; line-height: 1.5">{{s.text}}</span></div>
+      </template>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+      <template data-for="principles" data-as="p">
+        <div style="display: flex; gap: 10px; align-items: center; background: #FAF9F6; border-radius: 12px; padding: 14px 16px; font-size: 14px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C6A66B"></span>{{p}}</div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section id="programs" style="background: #101D35; color: #FFFFFF">
+  <div class="wrap sec" style="display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px"><span class="eb" style="color: #C6A66B">{{t.programsEb}}</span><h2 class="h2" style="color: #FFFFFF">{{t.programsTitle}}</h2><p class="lead" style="color: rgba(255,255,255,.78)">{{t.programsText}}</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+      <template data-for="programs" data-as="p">
+        <div style="{{p.style}}">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #C6A66B">{{p.tag}}</span><span style="font-size: 12px; font-weight: 700; border: 1px solid rgba(198,166,107,.6); color: #C6A66B; border-radius: 99px; padding: 3px 10px">{{p.level}}</span></div>
+          <b style="font-size: 21px; letter-spacing: -.01em">{{p.name}}</b>
+          <span style="font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.78)">{{p.text}}</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 14px; margin-top: auto">
+            <span>◷ {{p.format}}</span><span>◎ {{p.focus}}</span>
+          </div>
+          <a href="#contact" class="btn" style="background: #C6A66B; color: #101D35; min-height: 44px">{{t.choose}}</a>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section id="bilingual" style="background: #F5F3EE">
+  <div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
+      <span class="eb">{{t.biEb}}</span>
+      <h2 class="h2">{{t.biTitle}}</h2>
+      <p class="lead">{{t.biText}}</p>
+    </div>
+    <div class="card" style="flex: 1 1 460px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 20px 50px -30px rgba(16,29,53,.3)">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><b style="font-size: 14px; color: #5A6478">Lesson preview</b>
+        <button type="button" data-on-click="toggleTr" aria-pressed="{{showPt}}" style="display: inline-flex; gap: 10px; align-items: center; border: 0; background: transparent; font: 700 14px Manrope, sans-serif; color: #101D35; cursor: pointer; min-height: 44px">{{t.translation}} <span style="{{trackStyle}}"><span style="{{knobStyle}}"></span></span></button>
+      </div>
+      <div><p style="margin: 0; font-size: 20px; font-weight: 600">I have lived in São Paulo for five years.</p><template data-if="showPt"><p lang="pt-BR" style="margin: 4px 0 0; font-size: 14px; color: #5A6478">Eu moro em São Paulo há cinco anos.</p></template></div>
+      <div><p style="margin: 0; font-size: 20px; font-weight: 600">Have you ever travelled abroad?</p><template data-if="showPt"><p lang="pt-BR" style="margin: 4px 0 0; font-size: 14px; color: #5A6478">Você já viajou para o exterior?</p></template></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap sec" style="display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px"><span class="eb">{{t.whyEb}}</span><h2 class="h2">{{t.whyTitle}}</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 40px">
+      <template data-for="why" data-as="w">
+        <div style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid #E4E6EC"><span style="font-size: 14px; font-weight: 800; color: #7A5F2C; width: 28px">{{w.n}}</span><div><b style="font-size: 17px">{{w.title}}</b><div style="font-size: 15px; color: #4A5468; margin-top: 4px; line-height: 1.5">{{w.text}}</div></div></div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background: #FAF9F6">
+  <div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+    <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 18px">
+      <span class="eb">{{t.contactEb}}</span>
+      <h2 class="h2">{{t.ctaTitle}}</h2>
+      <p class="lead">{{t.ctaText}}</p>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px; font-size: 15px; font-weight: 600">
+        <span style="display: flex; gap: 12px; align-items: center"><span class="ico">@</span>[contact@victorenglish.academy]</span>
+        <span style="display: flex; gap: 12px; align-items: center"><span class="ico">☏</span>[WhatsApp +55 00 00000-0000]</span>
+        <span style="display: flex; gap: 12px; align-items: center"><span class="ico">◷</span>{{t.hours}}</span>
+      </div>
+    </div>
+    <div class="card" style="flex: 1 1 460px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px -30px rgba(16,29,53,.25)">
+      <template data-if="notSent">
+        <b style="font-size: 20px">{{t.formTitle}}</b>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="cn" style="font-size: 13px; font-weight: 700">{{t.name}}</label><input id="cn" class="in" placeholder="Ana Souza"></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="ce" style="font-size: 13px; font-weight: 700">Email</label><input id="ce" class="in" type="email" placeholder="ana@email.com"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700">{{t.goal}}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px"><template data-for="goals" data-as="g"><button type="button" data-on-click="g.pick" style="{{g.style}}">{{g.label}}</button></template></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="cm" style="font-size: 13px; font-weight: 700">{{t.message}}</label><textarea id="cm" class="in" rows="4" style="padding: 12px 14px; resize: vertical" placeholder="{{t.msgPh}}"></textarea></div>
+        <button type="button" class="btn" data-on-click="send" style="background: #101D35; color: #FFFFFF">{{t.cta}} →</button>
+        <span style="font-size: 12px; color: #5A6478">{{t.privacy}}</span>
+      </template>
+      <template data-if="sent">
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 24px 0">
+          <span style="width: 52px; height: 52px; border-radius: 50%; background: #EEF6F0; color: #1E6B3A; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800">✓</span>
+          <b style="font-size: 22px">{{t.sentTitle}}</b><span class="lead" style="font-size: 15px">{{t.sentText}}</span>
+          <button type="button" class="btn" data-on-click="reset" style="background: #F1F2F5">{{t.again}}</button>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #101D35; color: rgba(255,255,255,.78)">
+  <div class="wrap" style="padding-top: 56px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 32px; font-size: 14px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 9px; background: #C6A66B; color: #101D35; display: flex; align-items: center; justify-content: center; font-weight: 800">V</span><b style="color: #FFFFFF; font-size: 16px">Victor English Academy</b></div><span>Learn with purpose. Speak with confidence.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FFFFFF">{{t.navigate}}</b><a href="#about">{{t.about}}</a><a href="#teacher">{{t.teacher}}</a><a href="#method">{{t.method}}</a><a href="#programs">{{t.programs}}</a><a href="aluno/login.html">{{t.studentArea}}</a></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FFFFFF">{{t.contact}}</b><span>[contact@victorenglish.academy]</span><span>[WhatsApp]</span><span>{{t.online}}</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FFFFFF">{{t.follow}}</b><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; font-size: 13px"><span>© 2026 Victor English Academy. {{t.rights}}</span><a href="aluno/login.html">{{t.teacherLogin}}</a></div>
+  </div>
+</footer>
+</div>
+</template>
+
+<script src="assets/js/motor.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
